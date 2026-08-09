@@ -1,0 +1,33 @@
+name: Documentation CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+          
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install python-pptx reportlab markdown
+          
+      - name: Validate Asset Generator
+        run: |
+          python docs/generate_assets.py
+          
+      - name: Verify Generated Assets Exist
+        run: |
+          test -f docs/EcoVerify_Round1_FINAL.pdf
+          test -f docs/EcoVerify_Round1_FINAL.pptx
+          echo "Documentation assets build successfully!"

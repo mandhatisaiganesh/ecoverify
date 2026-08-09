@@ -1,0 +1,35 @@
+name: Documentation & Repository CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  validate-docs-and-assets:
+    name: Validate Markdown & Asset Generators
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install Documentation Tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install python-pptx reportlab markdown
+
+      - name: Run Asset Generator Script
+        run: |
+          python docs/generate_assets.py
+
+      - name: Verify Final Output Assets
+        run: |
+          test -f docs/EcoVerify_Round1_FINAL.pdf
+          test -f docs/EcoVerify_Round1_FINAL.pptx
+          echo "Documentation assets generated and validated successfully."

@@ -1,0 +1,9 @@
+# EcoVerify Repository Codeowners
+# Global maintainer
+*       @mandhatisaiganesh
+
+# Sub-directory ownership
+/docs/     @mandhatisaiganesh
+/apps/     @mandhatisaiganesh
+/packages/ @mandhatisaiganesh
+/data/     @mandhatisaiganesh

@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ClaimVerificationRecord",
+  "type": "object",
+  "properties": {
+    "claim_id": { "type": "string" },
+    "company_name": { "type": "string" },
+    "claim_text": { "type": "string" },
+    "category": { 
+      "type": "string",
+      "enum": ["emissions", "materials", "energy", "waste", "water", "biodiversity", "general"]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["SUPPORTED", "MISLEADING", "UNVERIFIED", "CONTRADICTED"]
+    },
+    "confidence_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "reasoning": { "type": "string" },
+    "evidence_trails": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_id": { "type": "string" },
+          "source_type": { "type": "string" },
+          "source_url": { "type": "string" },
+          "title": { "type": "string" },
+          "content_snippet": { "type": "string" },
+          "credibility_tier": { "type": "integer", "minimum": 1, "maximum": 4 }
+        },
+        "required": ["source_type", "source_url", "content_snippet", "credibility_tier"]
+      }
+    }
+  },
+  "required": ["claim_id", "company_name", "claim_text", "verdict", "confidence_score", "reasoning", "evidence_trails"]
+}

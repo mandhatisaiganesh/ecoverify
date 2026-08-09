@@ -1,0 +1,29 @@
+[
+  {
+    "company_name": "Global EcoTextiles Inc.",
+    "claim_id": "claim-demo-001",
+    "claim_text": "We have achieved 100% net-zero carbon operations across all manufacturing facilities as of 2025.",
+    "category": "emissions",
+    "verdict": "CONTRADICTED",
+    "confidence_score": 0.94,
+    "reasoning": "EPA ECHO facility records confirm active Scope 1 emissions (+18% YoY), and SEC Form 10-K filings confirm no carbon offsets were retired to cover plant emissions.",
+    "evidence_trails": [
+      {
+        "evidence_id": "ev-epa-110043889102",
+        "source_type": "epa_echo",
+        "source_url": "https://echo.epa.gov/detailed-facility-report?fid=110043889102",
+        "title": "EPA ECHO Facility Compliance Report #110043889102",
+        "content_snippet": "Facility emissions reported: 142,000 Metric Tons CO2e in 2025 (up 18% from 2023 baseline).",
+        "credibility_tier": 1
+      },
+      {
+        "evidence_id": "ev-sec-10k-2025",
+        "source_type": "sec_edgar",
+        "source_url": "https://www.sec.gov/edgar/searchedgar/companysearch",
+        "title": "SEC Form 10-K Item 1A Climate Risk Disclosure",
+        "content_snippet": "The company has not purchased or retired verified carbon offsets for Scope 1 manufacturing emissions.",
+        "credibility_tier": 1
+      }
+    ]
+  }
+]
